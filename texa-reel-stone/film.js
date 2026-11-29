@@ -130,9 +130,9 @@ M.film({
     fill(ctx,C.navy);
     if(u<8.2){ ctx.save(); const o=E.inCubic(prog(u,7.7,8.15)); ctx.globalAlpha=1-o; sceneHook(ctx,u,IMG); ctx.restore(); logoTop(ctx,u,IMG); }
     else if(u<18.2){ ctx.save(); const o=E.inCubic(prog(u,17.7,18.15)); ctx.globalAlpha=1-o;
-      sceneUse(ctx,u,8,IMG,[IMG.r1,IMG.r5,IMG.r3],[[0.2,0.6,0.5],[0.3,0.7,0.5],[0.6,0.2,0.5]],'للواجهات والمشاريع',['مرنة تنحني على الزوايا','خفيفة وسريعة التركيب','شكل حجر طبيعي فخم']); ctx.restore(); logoTop(ctx,u,IMG); }
+      sceneUse(ctx,u,8,IMG,[IMG.r5,IMG.r4,IMG.r3],[[0.35,0.6,0.55],[0.3,0.62,0.5],[0.4,0.62,0.5]],'للواجهات والمشاريع',['مرنة تنحني على الزوايا','خفيفة وسريعة التركيب','شكل حجر طبيعي فخم']); ctx.restore(); logoTop(ctx,u,IMG); }
     else if(u<28.2){ ctx.save(); const o=E.inCubic(prog(u,27.7,28.15)); ctx.globalAlpha=1-o;
-      sceneUse(ctx,u,18,IMG,[IMG.r0,IMG.r6],[[0.3,0.6,0.5],[0.6,0.3,0.5]],'للبيوت والمجالس',['جدار مميز بلمسة راقية','داخلي وخارجي']); ctx.restore(); logoTop(ctx,u,IMG); }
+      sceneUse(ctx,u,18,IMG,[IMG.r1,IMG.r0],[[0.5,0.5,0.52],[0.45,0.5,0.45]],'للبيوت والمجالس',['جدار مميز بلمسة راقية','داخلي وخارجي']); ctx.restore(); logoTop(ctx,u,IMG); }
     else if(u<34.1) sceneChoose(ctx,u);
     else sceneEnd(ctx,u,IMG);
   },
