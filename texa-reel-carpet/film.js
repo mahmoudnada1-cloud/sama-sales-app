@@ -63,10 +63,10 @@ function logoTop(ctx,u,IMG){
   const k=springU(u,-0.5,SPRING.snappy),size=116;
   if(k<=0)return;
   ctx.save();ctx.globalAlpha*=clamp(k*2);
-  const x=S.x,y=70;
+  const x=S.x+S.w-size,y=70;
   rrect(ctx,x,y,size,size,28);ctx.fillStyle='#fff';ctx.fill();
   if(IMG.texa)ctx.drawImage(IMG.texa,x+12,y+12,size-24,size-24);
-  T(ctx,'تِكسا للديكور',x+size+24,y+size/2+16,40,900,'#fff',{align:'left',shadow:true});
+  T(ctx,'تِكسا للديكور',x-24,y+size/2+16,40,900,'#fff',{align:'right',shadow:true});
   ctx.restore();
 }
 
