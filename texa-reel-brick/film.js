@@ -8,10 +8,10 @@ const S = FORMAT.safe, CX = S.x + S.w / 2;
 
 const HITS = [
   [0,'hook','impact'],[2,'w','pop',{pitch:'A4'}],[3,'w','pop',{pitch:'C5'}],[4,'chip','click'],
-  [8,'to homes','whoosh',{len:0.5}],[10,'label','thud'],[12,'chip','pop',{pitch:'D5'}],[14,'chip','pop',{pitch:'E5'}],[16,'chip','pop',{pitch:'F#5'}],
-  [18,'to cafes','whoosh',{len:0.5,from:600,to:2400}],[20,'label','thud'],[22,'chip','pop',{pitch:'D5'}],[24,'chip','pop',{pitch:'E5'}],
-  [28,'choose','whoosh',{len:0.4}],[29,'row','tick'],[30.5,'row','tick'],[32,'row','tick'],
-  [34,'end','impact'],[36,'logo','bell',{pitch:'D6'}],
+  [8,'to homes','whoosh',{len:0.5}],[13.3,'card','pop',{pitch:'A4'}],[18.7,'card','pop',{pitch:'C5'}],[11,'chip','pop',{pitch:'D5'}],[14,'chip','pop',{pitch:'E5'}],[17,'chip','pop',{pitch:'F#5'}],
+  [24,'to cafes','whoosh',{len:0.5,from:600,to:2400}],[29.3,'card','pop',{pitch:'A4'}],[34.7,'card','pop',{pitch:'C5'}],[27,'chip','pop',{pitch:'D5'}],[30,'chip','pop',{pitch:'E5'}],[33,'chip','pop',{pitch:'F#5'}],
+  [40,'choose','whoosh',{len:0.4}],[41,'row','tick'],[42.5,'row','tick'],[44,'row','tick'],
+  [50,'end','impact'],[52,'logo','bell',{pitch:'D6'}],
 ];
 
 function T(ctx,str,x,y,size,weight,color,o={}){
@@ -107,9 +107,9 @@ function sceneHook(ctx,u,IMG){
   const kc=springU(u,4,SPRING.snappy);
   T(ctx,'داخلي · خارجي · كافيهات ومطاعم',CX,1380,46,700,'#ffe9d6',{a:kc*3,shadow:true});
 }
-function sceneUse(ctx,u,u0,imgs,label,chips){
+function sceneUse(ctx,u,u0,len,imgs,label,chips){
   const lu=u-u0;
-  const seg=(imgs.length>1)?(10/imgs.length):10;
+  const seg=(imgs.length>1)?(len/imgs.length):len;
   const idx=Math.min(imgs.length-1,Math.floor(lu/seg));
   panelCard(ctx,imgs[idx],u,u0+idx*seg,seg+0.5);
   const kl=springU(u,u0+1.6,SPRING.bouncy);
@@ -119,10 +119,10 @@ function sceneUse(ctx,u,u0,imgs,label,chips){
 function sceneChoose(ctx,u){
   fill(ctx,C.cream);
   const w=(uu)=>springU(u,uu,SPRING.snappy);
-  T(ctx,'كيف تختار طوبك؟',CX,430,80,900,C.navy,{a:w(28.2)*3,dy:(1-w(28.2))*40});
+  T(ctx,'كيف تختار طوبك؟',CX,430,80,900,C.navy,{a:w(40.2)*3,dy:(1-w(40.2))*40});
   const rows=[['جدار داخلي','طوب فاتح وناعم'],['واجهة أو كافيه','طوب غامق وخشن'],['مساحة صغيرة','لون فاتح يوسّع']];
   rows.forEach((r,i)=>{
-    const k=springU(u,28.8+i*1.5,SPRING.bouncy); if(k<=0)return;
+    const k=springU(u,40.8+i*1.5,SPRING.bouncy); if(k<=0)return;
     const y=600+i*210, h=170;
     ctx.save();ctx.globalAlpha*=clamp(k*3);ctx.translate((1-Math.min(k,1))*-60,0);
     rrect(ctx,S.x,y,S.w,h,30);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.stroke();
@@ -134,15 +134,15 @@ function sceneChoose(ctx,u){
 }
 function sceneEnd(ctx,u,IMG){
   fill(ctx,C.cream);
-  const k=springU(u,34,SPRING.bouncy),size=320;
+  const k=springU(u,50,SPRING.bouncy),size=320;
   ctx.save();ctx.globalAlpha*=clamp(k*2);
   rrect(ctx,CX-size/2,430,size,size,64);ctx.fillStyle='#fff';ctx.shadowColor='rgba(22,33,61,.16)';ctx.shadowBlur=50;ctx.shadowOffsetY=20;ctx.fill();ctx.shadowColor='transparent';
   if(IMG.texa)ctx.drawImage(IMG.texa,CX-size/2+34,464,size-68,size-68);
   ctx.restore();
-  T(ctx,'تِكسا للديكور',CX,900,70,900,C.navy,{a:springU(u,34.4,SPRING.snappy)*3});
-  const k2=springU(u,35.3,SPRING.bouncy);
+  T(ctx,'تِكسا للديكور',CX,900,70,900,C.navy,{a:springU(u,50.4,SPRING.snappy)*3});
+  const k2=springU(u,51.3,SPRING.bouncy);
   pill(ctx,'اطلب الحين',CX,1040,92,900,C.navy,C.gold,{sc:k2,a:k2*3,padX:0.7});
-  const k3=springU(u,36.2,SPRING.snappy);
+  const k3=springU(u,52.2,SPRING.snappy);
   ctx.save();ctx.globalAlpha*=clamp(k3*3);ctx.font=font(60,700,FACE);ctx.fillStyle=C.navy;ctx.textAlign='center';ctx.direction='ltr';
   ctx.fillText('texadecore.store · 0591409002',CX,1200);ctx.restore();
 }
@@ -154,11 +154,11 @@ M.film({
   draw(ctx,u,t,IMG){
     fill(ctx,C.navy);
     if(u<8.2){ ctx.save(); const o=E.inCubic(prog(u,7.7,8.15)); ctx.globalAlpha=1-o; sceneHook(ctx,u,IMG); ctx.restore(); logoTop(ctx,u,IMG); }
-    else if(u<18.2){ ctx.save(); const o=E.inCubic(prog(u,17.7,18.15)); ctx.globalAlpha=1-o;
-      sceneUse(ctx,u,8,[IMG.r0,IMG.r3,IMG.r1],'للبيوت والمجالس',['دفء وطابع الطوب','تركيب باللصق بدون بناء','وزن خفيف وعزل']); ctx.restore(); logoTop(ctx,u,IMG); }
-    else if(u<28.2){ ctx.save(); const o=E.inCubic(prog(u,27.7,28.15)); ctx.globalAlpha=1-o;
-      sceneUse(ctx,u,18,[IMG.r4,IMG.r2],'للكافيهات والمشاريع',['طابع صناعي عصري','ألوان وأشكال متعددة']); ctx.restore(); logoTop(ctx,u,IMG); }
-    else if(u<34.1) sceneChoose(ctx,u);
+    else if(u<24.2){ ctx.save(); const o=E.inCubic(prog(u,23.7,24.15)); ctx.globalAlpha=1-o;
+      sceneUse(ctx,u,8,16,[IMG.r0,IMG.r3,IMG.r1],'للبيوت والمجالس',['دفء وطابع الطوب','تركيب باللصق بدون بناء','وزن خفيف وعزل']); ctx.restore(); logoTop(ctx,u,IMG); }
+    else if(u<40.2){ ctx.save(); const o=E.inCubic(prog(u,39.7,40.15)); ctx.globalAlpha=1-o;
+      sceneUse(ctx,u,24,16,[IMG.r4,IMG.r2,IMG.r5],'للكافيهات والمشاريع',['طابع صناعي عصري','ألوان وأشكال متعددة','مثالي للضيافة']); ctx.restore(); logoTop(ctx,u,IMG); }
+    else if(u<50.1) sceneChoose(ctx,u);
     else sceneEnd(ctx,u,IMG);
   },
 });
