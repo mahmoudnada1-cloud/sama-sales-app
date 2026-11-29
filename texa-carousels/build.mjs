@@ -59,6 +59,22 @@ function slideHTML(s, i, n) {
         <div style="margin-top:20px"><span class="navybtn">${s.button || 'اطلب الحين'}</span></div>
       </div></div>${footCta}`;
   }
+  if (s.type === 'photo') {
+    const img = `data:image/png;base64,${b64(s.src)}`;
+    const footPhoto = `<div class="foot" style="z-index:3"><span class="site" style="color:#fff">texadecore.store</span><span class="pg">${pg}</span></div>`;
+    return `<div style="position:absolute;inset:0;background:url('${img}') center/cover"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,34,.55) 0%,rgba(14,20,34,.12) 32%,rgba(14,20,34,.55) 62%,rgba(14,20,34,.95) 100%)"></div>
+      <div class="pad" style="z-index:2">
+        <div style="display:flex;flex-direction:row;align-items:center;gap:18px">
+          <img class="logo" src="${LOGO}" style="width:92px;height:92px"><span style="font-weight:900;font-size:40px;color:#fff">تِكسا للديكور</span>
+        </div>
+        <div style="flex:1"></div>
+        ${s.num ? `<div style="margin-bottom:22px"><span style="display:inline-block;background:${accent};color:#fff;font-weight:900;font-size:40px;padding:10px 30px;border-radius:999px">${s.num}</span></div>` : ''}
+        <div style="font-weight:900;font-size:72px;line-height:1.2;color:#fff;text-shadow:0 3px 20px rgba(0,0,0,.5)">${s.title}</div>
+        <div style="font-weight:700;font-size:46px;line-height:1.5;color:#fff;margin-top:20px;text-shadow:0 2px 14px rgba(0,0,0,.5)">${s.body}</div>
+        ${s.tag ? `<div style="margin-top:26px"><span style="display:inline-block;background:rgba(255,255,255,.95);color:${C.navy};font-weight:900;font-size:40px;padding:12px 32px;border-radius:999px">${s.tag}</span></div>` : ''}
+      </div>${footPhoto}`;
+  }
   // content
   return `<div class="pad"><div style="display:flex;align-items:center;justify-content:space-between">
       <div class="badge">${s.num}</div><img class="logo" src="${LOGO}" style="width:110px;height:110px"></div>
