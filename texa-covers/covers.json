@@ -1,8 +1,20 @@
 {
   "covers": [
-    { "name": "stone-cover-fb-linkedin", "src": "src/stone.png", "accent": "#cc5500",
-      "kick": "قبل ما تشتري", "title": "الصفائح الحجرية", "sub": "لمسة الحجر الطبيعي — خفيفة ومرنة، للواجهات والجدران المميزة." },
-    { "name": "brick-cover-fb-linkedin", "src": "src/brick.png", "accent": "#cc5500",
-      "kick": "قبل ما تشتري", "title": "بديل الطوب", "sub": "دفء وطابع الطوب الحقيقي — تركيب باللصق بدون بناء." }
+    {
+      "name": "stone-cover-fb-linkedin",
+      "src": "src/stone.png",
+      "accent": "#cc5500",
+      "kick": "قبل ما تشتري",
+      "title": "بديل الحجر",
+      "sub": "لمسة الحجر الطبيعي — ألوان عصرية، للواجهات والمداخل والجدران المميزة."
+    },
+    {
+      "name": "brick-cover-fb-linkedin",
+      "src": "src/brick.png",
+      "accent": "#cc5500",
+      "kick": "قبل ما تشتري",
+      "title": "بديل الطوب",
+      "sub": "دفء وطابع الطوب الحقيقي — تركيب باللصق بدون بناء."
+    }
   ]
 }
