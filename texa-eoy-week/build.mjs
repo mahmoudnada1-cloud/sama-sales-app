@@ -22,16 +22,16 @@ h1{font-family:D;line-height:1.15}
 const top = `<div class="top"><div class="logo"><img src="file://${R}/assets/logo.png"><span>تكسا ديكور</span></div><div class="tag">عروض نهاية العام</div></div>`;
 const foot = `<div class="foot"><span>حتى نفاذ الكمية · السعر للّوح</span><b>texadecore.store</b></div>`;
 const product = p => `<style>${css}
-.img{position:absolute;top:160px;right:56px;left:56px;height:560px;border-radius:36px;overflow:hidden;box-shadow:0 20px 50px #0006;background:#fff}
+.img{position:absolute;top:160px;right:56px;left:56px;height:500px;border-radius:36px;overflow:hidden;box-shadow:0 20px 50px #0006;background:#fff}
 .img img{width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;top:186px;left:82px;background:#A30D25;color:#fff;font-family:D;font-size:40px;padding:12px 26px;border-radius:20px;transform:rotate(-4deg)}
-.info{position:absolute;top:752px;right:56px;left:56px}
+.info{position:absolute;top:690px;right:56px;left:56px}
 h1{font-size:${p.fs||74}px}
 .specs{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
-.price{position:absolute;bottom:118px;right:56px;left:56px;display:flex;align-items:flex-end;justify-content:space-between}
+.price{position:absolute;bottom:116px;right:56px;left:56px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .num{font-family:D;font-size:${p.price>99?190:230}px;line-height:.8;direction:ltr}
 .num small{font-size:60px;font-family:D;margin-right:14px}
-.was{background:#7E0A1C;border-radius:22px;padding:14px 26px;font-size:36px;color:#FFE6B0;margin-bottom:10px}
+.was{background:#7E0A1C;border-radius:22px;padding:12px 26px;font-size:34px;color:#FFE6B0}
 </style>${top}
 <div class="img"><img src="file://${A}/${p.id}.jpg"></div>
 <div class="info"><h1>${p.name}</h1><div class="specs">${p.specs.map(s=>`<span class="pill">${s}</span>`).join('')}</div></div>
