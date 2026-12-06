@@ -1,6 +1,6 @@
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import path from 'path'; import fs from 'fs';
-const R = path.resolve('../texa-eoy-reel');
+const R = path.resolve('../texa-eoy-reel'); const A = path.resolve('assets');
 const css = `
 @font-face{font-family:D;src:url(file://${R}/fonts/tajawal-arabic-900-normal.woff2);unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:D;src:url(file://${R}/fonts/tajawal-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
@@ -29,11 +29,11 @@ const product = p => `<style>${css}
 h1{font-size:${p.fs||74}px}
 .specs{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
 .price{position:absolute;bottom:118px;right:56px;left:56px;display:flex;align-items:flex-end;justify-content:space-between}
-.num{font-family:D;font-size:230px;line-height:.8;direction:ltr}
+.num{font-family:D;font-size:${p.price>99?190:230}px;line-height:.8;direction:ltr}
 .num small{font-size:60px;font-family:D;margin-right:14px}
 .was{background:#7E0A1C;border-radius:22px;padding:14px 26px;font-size:36px;color:#FFE6B0;margin-bottom:10px}
 </style>${top}
-<div class="img"><img src="file://${R}/assets/p/${p.id}.jpg"></div><div class="badge">وفّر ${p.save}%</div>
+<div class="img"><img src="file://${A}/${p.id}.jpg"></div><div class="badge">وفّر ${p.save}%</div>
 <div class="info"><h1>${p.name}</h1><div class="specs">${p.specs.map(s=>`<span class="pill">${s}</span>`).join('')}</div></div>
 <div class="price"><div style="display:flex;align-items:flex-end;gap:18px"><span class="num">${p.price}</span><span style="font-family:D;font-size:64px;padding-bottom:6px">ريال</span></div><div class="was">السعر السابق ${p.was} ريال</div></div>${foot}`;
 
@@ -51,8 +51,8 @@ const wall = `<style>${css}
 .note{position:absolute;bottom:112px;right:56px;left:56px;font-size:27px;color:#FFE6B0}
 </style>${top}
 <div class="h"><h1>جدار تلفزيون كامل بكم؟</h1><p>جدار عرض 3 متر × ارتفاع 2.90 متر</p></div>
-<div class="row" style="top:440px"><img src="file://${R}/assets/p/35959.jpg"><div class="t"><h2>بديل الخشب السادة · رمادي</h2><div class="c">8 ألواح × 45 ريال</div><div class="n">360 <span>ريال</span></div><div class="w">بالسعر السابق 600 ريال</div></div></div>
-<div class="row" style="top:800px"><img src="file://${R}/assets/p/35973.jpg"><div class="t"><h2>بديل خشب مضلّع · بيج</h2><div class="c">20 لوح × 19 ريال</div><div class="n">380 <span>ريال</span></div><div class="w">بالسعر السابق 700 ريال</div></div></div>
+<div class="row" style="top:440px"><img src="file://${A}/35958.jpg"><div class="t"><h2>بديل الخشب السادة · أسود</h2><div class="c">5 ألواح عرض 60 سم × 79 ريال</div><div class="n">395 <span>ريال</span></div><div class="w">بالسعر السابق 645 ريال</div></div></div>
+<div class="row" style="top:800px"><img src="file://${A}/35978.jpg"><div class="t"><h2>بديل خشب مضلّع · بني</h2><div class="c">20 لوح × 19 ريال</div><div class="n">380 <span>ريال</span></div><div class="w">بالسعر السابق 700 ريال</div></div></div>
 <div class="note">الحساب للألواح فقط، بدون الإكسسوارات ونسبة الهالك.</div>
 <div class="foot"><span>حتى نفاذ الكمية</span><b>texadecore.store</b></div>`;
 
@@ -67,15 +67,15 @@ const marble = `<style>${css}
 .c .w{font-size:25px;color:#5a3a3f;margin-top:8px}
 </style>${top}
 <div class="h"><h1>بديل الرخام</h1><p>ثلاثة ألوان · أي واحد يناسب بيتك؟</p></div>
-<div class="g">${[['36140','البني',85,139],['36148','الأبيض',90,139],['36151','اللامع',99,155]].map(m=>`<div class="c"><img src="file://${R}/assets/p/${m[0]}.jpg"><h2>${m[1]}</h2><div class="n">${m[2]}</div><div class="r">ريال</div><div class="w">السعر السابق ${m[3]}</div></div>`).join('')}</div>${foot}`;
+<div class="g">${[['36138','البيج',95,160],['36150','الرمادي',99,155],['36141','الأبيض 3D',179,319]].map(m=>`<div class="c"><img src="file://${A}/${m[0]}.jpg"><h2>${m[1]}</h2><div class="n">${m[2]}</div><div class="r">ريال</div><div class="w">السعر السابق ${m[3]}</div></div>`).join('')}</div>${foot}`;
 
 const P = [
- {id:'35973',name:'بديل خشب مضلّع',specs:['اللون: بيج','155 × 9 × 2900 مم','مقاوم للرطوبة'],price:19,was:35,save:46},
- {id:'35959',name:'بديل الخشب السادة',specs:['اللون: رمادي','400 × 8 × 2900 مم','مقاوم للرطوبة والخدش'],price:45,was:75,save:40},
- {id:'36090',name:'بديل خشب داخلي',specs:['اللون: أسود','بروفايل ديكور PS','خفيف وقابل للدهان'],price:9,was:13,save:31},
- {id:'36140',name:'بديل الرخام البني',specs:['اللون: بني','سطح مقاوم للرطوبة والبقع'],price:85,was:139,save:39},
- {id:'36148',name:'بديل الرخام الأبيض',specs:['اللون: أبيض','سطح مقاوم للرطوبة والبقع'],price:90,was:139,save:35},
- {id:'36151',name:'بديل الرخام اللامع',specs:['اللون: أبيض','سطح لامع Lamination'],price:99,was:155,save:36},
+ {id:'35978',name:'بديل خشب مضلّع',specs:['اللون: بني','155 × 9 × 2900 مم','مقاوم للرطوبة'],price:19,was:35,save:46},
+ {id:'36085',name:'بديل خشب مضلّع عريض',specs:['اللون: رمادي','203 × 25 × 2900 مم','بروز ثلاثي الأبعاد'],price:29,was:45,save:36,fs:66},
+ {id:'35958',name:'بديل الخشب السادة',specs:['اللون: أسود','600 × 8 × 2900 مم','مقاوم للرطوبة والخدش'],price:79,was:129,save:39},
+ {id:'35970',name:'بديل الخشب السادة',specs:['اللون: أبيض','400 × 8 × 2900 مم','مقاوم للرطوبة والخدش'],price:49,was:75,save:35},
+ {id:'36141',name:'بديل الرخام 3D',specs:['اللون: أبيض','سطح ثلاثي الأبعاد 3D'],price:179,was:319,save:44},
+ {id:'36138',name:'بديل الرخام البيج',specs:['اللون: بيج','سطح بارز Embossed'],price:95,was:160,save:41},
 ];
 const b = await chromium.launch(); const pg = await b.newPage({viewport:{width:1080,height:1350}});
 const shot = async (html,name)=>{ fs.writeFileSync('out/_t.html',`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body>${html}</body></html>`); await pg.goto('file://'+path.resolve('out/_t.html')); await pg.evaluate(()=>document.fonts.ready); await pg.waitForTimeout(300); await pg.screenshot({path:`out/${name}.png`}); };
