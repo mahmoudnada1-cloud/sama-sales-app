@@ -33,7 +33,7 @@ h1{font-size:${p.fs||74}px}
 .num small{font-size:60px;font-family:D;margin-right:14px}
 .was{background:#7E0A1C;border-radius:22px;padding:14px 26px;font-size:36px;color:#FFE6B0;margin-bottom:10px}
 </style>${top}
-<div class="img"><img src="file://${A}/${p.id}.jpg"></div><div class="badge">وفّر ${p.save}%</div>
+<div class="img"><img src="file://${A}/${p.id}.jpg"></div>
 <div class="info"><h1>${p.name}</h1><div class="specs">${p.specs.map(s=>`<span class="pill">${s}</span>`).join('')}</div></div>
 <div class="price"><div style="display:flex;align-items:flex-end;gap:18px"><span class="num">${p.price}</span><span style="font-family:D;font-size:64px;padding-bottom:6px">ريال</span></div><div class="was">السعر السابق ${p.was} ريال</div></div>${foot}`;
 
