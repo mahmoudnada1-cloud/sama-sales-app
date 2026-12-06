@@ -17,12 +17,12 @@ const T = {
   p1: { in: 7.2, name: 7.31, price: 8.55, bas: 9.38, was: 9.95 },
   p2: { in: 10.95, name: 11.0, price: 12.29, was: 13.5 },
   p3: { in: 14.6, name: 14.66, price: 16.06, was: 17.08 },
-  marble: { in: 18.3, title: 18.36, rows: [19.34, 20.74, 22.36], prices: [19.68, 21.65, 22.89] },
-  end: { in: 24.3, w: [24.36, 24.78, 24.99], stock: 25.76, order: 26.97, now: 27.27, site: 27.55, wa: 27.8, brand: 27.8 },
+  marble: { in: 18.3, title: 18.36, rows: [19.34, 20.74, 21.81], prices: [19.68, 21.10, 22.34] },
+  end: { in: 23.75, w: [23.81, 24.23, 24.44], stock: 25.21, order: 26.42, now: 26.72, site: 27.00, wa: 27.25, brand: 27.25 },
 };
 
 const HITS = [
-  [B(0.05), 'cards rise', 'whoosh', { len: 0.4, from: 500, to: 2000 }],
+  [B(0.3), 'cover lifts', 'whoosh', { len: 0.4, from: 500, to: 2000 }],
   [B(0.40), 'hook 1', 'pop', { pitch: 'A4' }],
   [B(0.93), 'hook 2', 'pop', { pitch: 'D5' }],
   [B(1.99), 'hook 3', 'pop', { pitch: 'F5' }],
@@ -47,14 +47,14 @@ const HITS = [
   [B(19.34), 'row brown', 'click'],
   [B(19.68), 'price 85', 'pop', { pitch: 'A5' }],
   [B(20.74), 'row white', 'click'],
-  [B(21.65), 'price 90', 'pop', { pitch: 'B5' }],
-  [B(22.36), 'row glossy', 'click'],
-  [B(22.89), 'price 99', 'pop', { pitch: 'D6' }],
-  [B(24.3), 'end card', 'impact'],
-  [B(25.76), 'limited stamp', 'thud'],
-  [B(26.97), 'order now', 'pop', { pitch: 'D5' }],
-  [B(27.55), 'site', 'click'],
-  [B(27.8), 'whatsapp', 'bell', { pitch: 'D6' }],
+  [B(21.10), 'price 90', 'pop', { pitch: 'B5' }],
+  [B(21.81), 'row glossy', 'click'],
+  [B(22.34), 'price 99', 'pop', { pitch: 'D6' }],
+  [B(23.75), 'end card', 'impact'],
+  [B(25.21), 'limited stamp', 'thud'],
+  [B(26.42), 'order now', 'pop', { pitch: 'D5' }],
+  [B(27.00), 'site', 'click'],
+  [B(27.25), 'whatsapp', 'bell', { pitch: 'D6' }],
 ];
 
 // ---------------------------------------------------------------- helpers
@@ -202,6 +202,16 @@ function sceneHook(ctx, t, IMG) {
     rtl(ctx); text(ctx, 'هالأسعار!', 0, 52, font(170, 900, DISPLAY), C.red, 'center');
     ctx.restore();
   }
+  // cover board: frame 0 is the cover the client chose; it lifts off like a sheet before the first word
+  const ex = E.inBack(P(t, 0.06, 0.42), 1.2);
+  if (ex < 1 && IMG.coverImg) {
+    ctx.save();
+    ctx.translate(0, -ex * (H + 140));
+    ctx.translate(W / 2, 0); ctx.rotate(-0.05 * ex); ctx.translate(-W / 2, 0);
+    if (ex > 0) { ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20; }
+    ctx.drawImage(IMG.coverImg, 0, 0, W, H);
+    ctx.restore();
+  }
 }
 
 // ---------------------------------------------------------------- S2 claim   (3.45 .. 7.2)
@@ -261,7 +271,7 @@ function sceneMarble(ctx, t, IMG) {
   chip(ctx, t, m.in - 5, IMG);
   wordLine(ctx, t, ['بديل', 'الرخام'], [m.title + 0.05, m.title + 0.32], W / 2, 500, font(150, 900, DISPLAY), C.white);
   const rows = [
-    [IMG.m1, 'البني', 85], [IMG.m2, 'الأبيض المعرّق', 90], [IMG.m3, 'اللامع', 99],
+    [IMG.m1, 'البني', 85], [IMG.m2, 'الأبيض', 90], [IMG.m3, 'اللامع', 99],
   ];
   rows.forEach(([img, name, n], i) => {
     const k = sp(t, m.rows[i], SPRING.snappy);
@@ -270,7 +280,7 @@ function sceneMarble(ctx, t, IMG) {
     ctx.save(); ctx.translate((1 - clamp(k)) * dir * W, 0); ctx.globalAlpha = clamp(k * 3);
     // image tile on the right
     card(ctx, img, W - 150 - 440, y, 440, hgt, 36, { zoom: logz(1.04, 1.14, P(t, m.rows[i], 24.3)) });
-    rtl(ctx); text(ctx, name, W - 150 - 475, y + 100, font(62, 900, DISPLAY), C.cream, 'right');
+    rtl(ctx); text(ctx, name, W - 150 - 475, y + 100, font(76, 900, DISPLAY), C.cream, 'right');
     ctx.restore();
     priceSlam(ctx, t, m.prices[i], n, W - 150 - 475, y + 285, 220, C.white, C.cream);
   });
@@ -356,6 +366,7 @@ M.film({
   samples: 8,
   images: {
     logo: 'assets/logo.png',
+    coverImg: 'assets/cover.png',
     w1: 'assets/p/36090.jpg', w2: 'assets/p/35973.jpg', w3: 'assets/p/35959.jpg',
     m1: 'assets/p/36140.jpg', m2: 'assets/p/36148.jpg', m3: 'assets/p/36151.jpg',
   },
