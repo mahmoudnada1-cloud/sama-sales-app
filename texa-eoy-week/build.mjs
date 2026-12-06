@@ -23,7 +23,7 @@ const top = `<div class="top"><div class="logo"><img src="file://${R}/assets/log
 const foot = `<div class="foot"><span>حتى نفاذ الكمية</span><b>texadecore.store</b></div>`;
 const product = p => `<style>${css}
 .img{position:absolute;top:160px;right:56px;left:56px;height:500px;border-radius:36px;overflow:hidden;box-shadow:0 20px 50px #0006;background:#fff}
-.img img{width:100%;height:100%;object-fit:cover}
+.img{padding:14px;display:flex;align-items:center;justify-content:center}.img img{width:100%;height:100%;object-fit:contain;border-radius:14px}
 .badge{position:absolute;top:186px;left:82px;background:#A30D25;color:#fff;font-family:D;font-size:40px;padding:12px 26px;border-radius:20px;transform:rotate(-4deg)}
 .info{position:absolute;top:690px;right:56px;left:56px}
 h1{font-size:${p.fs||74}px}
