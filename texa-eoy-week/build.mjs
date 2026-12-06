@@ -20,7 +20,7 @@ h1{font-family:D;line-height:1.15}
 .cream{color:#FFE6B0}
 `;
 const top = `<div class="top"><div class="logo"><img src="file://${R}/assets/logo.png"><span>تكسا ديكور</span></div><div class="tag">عروض نهاية العام</div></div>`;
-const foot = `<div class="foot"><span>حتى نفاذ الكمية · السعر للّوح</span><b>texadecore.store</b></div>`;
+const foot = `<div class="foot"><span>حتى نفاذ الكمية</span><b>texadecore.store</b></div>`;
 const product = p => `<style>${css}
 .img{position:absolute;top:160px;right:56px;left:56px;height:500px;border-radius:36px;overflow:hidden;box-shadow:0 20px 50px #0006;background:#fff}
 .img img{width:100%;height:100%;object-fit:cover}
