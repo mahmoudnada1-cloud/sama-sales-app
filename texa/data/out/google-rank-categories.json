@@ -16,7 +16,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1974,
@@ -35,7 +36,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1978,
@@ -54,7 +56,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1491,
@@ -73,7 +76,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1448,
@@ -92,7 +96,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2149,
@@ -111,7 +116,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": 18
   },
   {
     "category_id": 1962,
@@ -130,7 +136,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1461,
@@ -149,7 +156,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2178,
@@ -168,7 +176,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1959,
@@ -187,7 +196,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2179,
@@ -206,7 +216,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2143,
@@ -225,7 +236,8 @@
     ],
     "texa_action": "tuned",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": 12
+    "pre_action_position": 12,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1518,
@@ -244,7 +256,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": 18
   },
   {
     "category_id": 1501,
@@ -263,7 +276,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2168,
@@ -282,7 +296,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1956,
@@ -301,7 +316,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1462,
@@ -320,7 +336,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1520,
@@ -339,7 +356,8 @@
     ],
     "texa_action": "tuned",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": 9
+    "pre_action_position": 9,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1979,
@@ -358,7 +376,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2184,
@@ -377,7 +396,8 @@
     ],
     "texa_action": "tuned",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": 19
+    "pre_action_position": 19,
+    "measured_2026_12_14": 10
   },
   {
     "category_id": 2171,
@@ -412,7 +432,8 @@
     ],
     "texa_action": "tuned",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": 9
+    "pre_action_position": 9,
+    "measured_2026_12_14": 12
   },
   {
     "category_id": 1502,
@@ -431,7 +452,8 @@
     ],
     "texa_action": "tuned",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": 20
+    "pre_action_position": 20,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2172,
@@ -466,7 +488,8 @@
     ],
     "texa_action": "tuned",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": 16
+    "pre_action_position": 16,
+    "measured_2026_12_14": 14
   },
   {
     "category_id": 2156,
@@ -549,7 +572,8 @@
     ],
     "texa_action": "tuned",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": 19
+    "pre_action_position": 19,
+    "measured_2026_12_14": 13
   },
   {
     "category_id": 1983,
@@ -568,7 +592,8 @@
     ],
     "texa_action": "tuned",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": 18
+    "pre_action_position": 18,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2170,
@@ -635,7 +660,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2175,
@@ -655,7 +681,8 @@
     "note": "Result 20 was returned as a google.com/goto redirect URL (real host masked); identified as texadecore.store by its title \"بديل رخام أبيض - أكثر من 70 لوحًا - تكسا ديكور\". 11 of the 20 results in this SERP were masked redirects, so the look-alike check is by title only.",
     "texa_action": "tuned",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": 20
+    "pre_action_position": 20,
+    "measured_2026_12_14": 20
   },
   {
     "category_id": 2180,
@@ -722,7 +749,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2181,
@@ -789,7 +817,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1955,
@@ -824,7 +853,8 @@
     ],
     "texa_action": "tuned",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": 5
+    "pre_action_position": 5,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2128,
@@ -907,7 +937,8 @@
     ],
     "texa_action": "tuned",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": 12
+    "pre_action_position": 12,
+    "measured_2026_12_14": 1
   },
   {
     "category_id": 1982,
@@ -1006,7 +1037,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1972,
@@ -1083,7 +1115,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 1716,
@@ -1166,7 +1199,8 @@
     ],
     "texa_action": "built",
     "texa_action_date": "2026-11-29",
-    "pre_action_position": null
+    "pre_action_position": null,
+    "measured_2026_12_14": null
   },
   {
     "category_id": 2157,
